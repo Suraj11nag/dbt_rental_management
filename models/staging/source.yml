@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    database: dbt_rental_management
+    schema: RAW
+    tables:
+      - name: raw_listings
+        description: "One row per rental property listing"
+
+      - name: raw_calendar
+        description: "One row per listing per date"
+
+      - name: raw_amenities_changelog
+        description: "Tracks changes to listing amenities over time"
+
+      - name: raw_generated_reviews
+        description: "Synthetic review scores per listing and date"
