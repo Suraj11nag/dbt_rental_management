@@ -15,12 +15,17 @@ SELECT
     l.accommodates,
     l.host_id,
     l.host_name,
-    r.run_start,
-    r.run_end,
-    r.run_days,
-    r.min_nights,
-    r.max_nights,
-    r.max_bookable_nights,
+
+    -- Availability window details
+    r.run_start, -- first available date in this block
+    r.run_end, -- last available date in this block
+    r.run_days, -- total days in this block
+    r.min_nights, -- owner's minimum stay requirement
+    r.max_nights, -- owner's maximum stay allowed
+    r.max_bookable_nights, -- The actual max a guest could book in this window after applying rules
+
+    -- Rank listings by their longest single available window
+    -- DENSE_RANK used so tied listings share a rank and no ranks are skipped
     DENSE_RANK() OVER (
         ORDER BY r.max_bookable_nights DESC
     ) AS max_stay_rank
