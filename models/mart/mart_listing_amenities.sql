@@ -9,9 +9,9 @@ listings AS (
 SELECT
     a.listing_id,
     a.amenity,
-    a.valid_from,
-    a.valid_to,
-    a.is_current,
+    a.valid_from, -- valid_from: the date this amenity became active for this listing
+    a.valid_to, -- valid_to: the date this amenity was removed. NULL means still active today
+    a.is_current, -- is_current: TRUE when valid_to is NULL (most recent state).
     l.listing_name,
     l.neighborhood,
     l.property_type,
